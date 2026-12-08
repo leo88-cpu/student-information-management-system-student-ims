@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Students{% endblock %}{% block page_heading %}Students{% endblock %}{% block content %}
+<div class="page-intro"><div><div class="eyebrow accent">STUDENT DIRECTORY</div><h1>Student records<span class="period">.</span></h1><p class="muted">Create, search and maintain student profiles.</p></div><span class="count-pill">{{ students|length }} records</span></div>
+<div class="two-col">
+<section class="panel form-panel"><div class="panel-heading"><div><h2>Add a student</h2><p class="muted">Enter the student's details below.</p></div><span class="panel-symbol">＋</span></div>
+<form method="post" class="form-grid">
+<label>Roll number<input name="roll_no" required placeholder="e.g. CS2026004"></label><label>Full name<input name="full_name" required placeholder="Student full name"></label>
+<label>Email address<input type="email" name="email" placeholder="name@example.com"></label><label>Phone number<input name="phone" placeholder="+91 98765 43210"></label>
+<label>Department<input name="department" placeholder="Computer Science"></label><label>Study year<input name="year" placeholder="TY B.Sc."></label>
+<button class="btn primary full" type="submit">Save student <span>→</span></button></form></section>
+<section class="panel directory-panel"><div class="panel-heading"><div><h2>Directory</h2><p class="muted">Find a student by name, roll no. or department.</p></div></div>
+<form class="search-form" method="get"><input name="q" value="{{ q }}" placeholder="⌕  Search student records..."><button class="btn secondary" type="submit">Search</button>{% if q %}<a class="clear-link" href="{{ url_for('students') }}">Clear</a>{% endif %}</form>
+<div class="compact-list">{% for s in students %}<div class="list-row"><div class="mini-avatar">{{ s.full_name[:1]|upper }}</div><div class="list-main"><b>{{ s.full_name }}</b><small>{{ s.roll_no }} · {{ s.department or 'No department' }}</small></div><form method="post" action="{{ url_for('delete_student',sid=s.student_id) }}" onsubmit="return confirm('Delete this student and their marks?')"><button class="icon-btn danger" title="Delete">×</button></form></div>{% else %}<div class="empty">No matching students found.</div>{% endfor %}</div></section></div>
+{% endblock %}

@@ -20,44 +20,102 @@ A Flask + MySQL web application for managing students, courses, marks and academ
 
 ## 2. Project Folder Structure
 
-The project uses a virtual environment outside the application folder.
+The virtual environment is created outside the application folder.
 
 ```text
 student_ims_project/
 │
-├── venv/
+├── venv/                    # Local virtual environment (not uploaded)
 │
 └── student_ims/
     ├── app.py
-    ├── .env
+    ├── .env                 # Local database configuration (not uploaded)
     ├── .env.example
     ├── schema.sql
     ├── requirements.txt
     ├── README.md
     │
     ├── templates/
+    │
     └── static/
         └── css/
             └── style.css
 ```
 
 **Important:**
-- `venv` is inside `student_ims_project`.
-- `.env` is inside `student_ims`, beside `app.py`.
-- Never upload `.env` to GitHub.
+- `venv` is created inside the main `student_ims_project` folder.
+- `.env` must be inside `student_ims`, beside `app.py`.
+- Never upload `.env` or `venv` to GitHub.
+- Use `.env.example` as a template for your local configuration.
 
-## 3. Create the MySQL Database
+## 3. Clone the Repository
+
+Clone the repository using Git:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project folder:
+
+```powershell
+cd student-information-management-system
+```
+
+> Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL. If your repository has a different name, use that folder name in the `cd` command.
+
+## 4. Create and Activate Virtual Environment
+
+Create the virtual environment in the main project folder:
+
+```powershell
+python -m venv venv
+```
+
+Activate it:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate again:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+## 5. Install Dependencies
+
+Navigate to the application folder:
+
+```powershell
+cd student_ims
+```
+
+Install the required packages:
+
+```powershell
+pip install -r requirements.txt
+```
+
+## 6. Create the MySQL Database
 
 1. Open MySQL Workbench.
 2. Connect to your MySQL Server.
-3. Open the `schema.sql` file.
+3. Open the `schema.sql` file from the `student_ims` folder.
 4. Execute the complete SQL script.
 
 This creates the `student_ims` database and its required tables.
 
-## 4. Configure Database Connection
+## 7. Configure Database Connection
 
-Create a file named `.env` in the `student_ims` folder.
+Create a file named `.env` inside the `student_ims` folder, beside `app.py`.
 
 Add the following configuration:
 
@@ -71,52 +129,42 @@ MYSQL_DB=student_ims
 MYSQL_PORT=3306
 ```
 
-Replace `YOUR_MYSQL_PASSWORD` with your actual MySQL root password.
+Replace `YOUR_MYSQL_PASSWORD` with your actual MySQL password.
 
-If your MySQL root account has no password, leave `MYSQL_PASSWORD` empty.
+If your MySQL root account has no password, use:
 
-## 5. Install Dependencies
-
-Open the VS Code terminal and navigate to the application folder:
-
-```powershell
-cd "C:\Users\Shree\Pictures\student_ims_project\student_ims"
+```dotenv
+MYSQL_PASSWORD=
 ```
 
-Activate the virtual environment:
+**Security:** Never commit your actual `.env` file or database password to GitHub.
 
-```powershell
-..\venv\Scripts\Activate.ps1
-```
+## 8. Run the Application
 
-Install the required packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-## 6. Run the Application
+Make sure your virtual environment is activated and your terminal is inside the `student_ims` folder.
 
 Start the Flask application:
 
-```bash
+```powershell
 python app.py
 ```
 
 Open your browser and visit:
 
+```text
 http://127.0.0.1:5000
+```
 
-## 7. Database Notes
+## 9. Database Notes
 
 - Sample data in `schema.sql` is optional starter data.
-- Remove the INSERT statements if you want an empty database.
+- Remove the `INSERT` statements if you want an empty database.
 - The grade scale is defined in `grade_for()` inside `app.py`.
 - Adjust the grade scale according to your college's official grading rules.
 
-## 8. Security Notes
+## 10. Security Notes
 
-This is a student project starter. Before production use, consider adding:
+This is an academic student project. Before production use, consider adding:
 
 - User authentication
 - Role-based permissions
@@ -125,22 +173,33 @@ This is a student project starter. Before production use, consider adding:
 - Stronger input validation
 - Secure password handling
 
-## 9. Troubleshooting
+## 11. Troubleshooting
 
-**MySQL Error 1045 – Access Denied**
+### MySQL Error 1045 – Access Denied
 
 - Check that `.env` exists beside `app.py`.
 - Verify `MYSQL_USER` and `MYSQL_PASSWORD`.
 - Confirm that MySQL Server is running.
+- Check the MySQL port.
 - Restart Flask after changing `.env`.
 
-**Module Not Found Error**
+### Module Not Found Error
 
-Activate the virtual environment and run:
+Make sure the virtual environment is activated, then run:
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
+
+### PowerShell Activation Error
+
+Run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate the virtual environment again.
 
 ---
 
